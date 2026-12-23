@@ -4,29 +4,33 @@ A Cisco Packet Tracer project demonstrating four controlled network fault experi
 
 ## Overview
 
-The simulated company network represents departments including Finance, Operations, Administration, Sales, and Technical Support. Each experiment introduces one fault in a separate copy of the Packet Tracer project, observes its effect from an end device, restores the affected service or route, and verifies recovery.
+The simulated company network represents departments including Finance, Operations, Administration, Sales, and Technical Support. Each experiment introduces a specific fault, observes its effect from an end device, restores the affected service or route, and verifies recovery.
 
 ## Fault experiments
 
 ### 1. DNS service failure
 
-**Procedure:** DNS was turned OFF on `SRV-DNS-DHCP`, while DHCP and other network services remained available. From `PC-FINANCE-1`, the domain name was pinged and then the web-server IP address was pinged directly.
+**Purpose:** Demonstrate how a DNS service failure prevents users from accessing a server by its domain name, even when basic IP connectivity is still working.
 
-**Observed failure:** `ping www.company.local` returned a name-resolution error (“could not find host”). A direct ping to `192.168.40.20` succeeded with 4/4 replies, showing that IP connectivity to the web server remained available.
+**Fault introduced:** The DNS service on `SRV-DNS-DHCP` was switched OFF. From `PC-FINANCE-1`, the user attempted to ping `www.company.local`.
 
-**Recovery:** DNS was turned ON. The domain name resolved to `192.168.40.20` and the ping returned 4/4 replies.
+**What happened:** The hostname could not be resolved, so the PC could not translate `www.company.local` into the web server's IP address. To check whether the whole network or web server was down, the web server was pinged directly using its IP address, `192.168.40.20`. That ping succeeded with 4 replies out of 4. This confirms that IP connectivity to the web server was available and the problem was specifically DNS name resolution.
+
+**Recovery:** The DNS service was switched ON again. The PC was then able to resolve `www.company.local` to `192.168.40.20`, and the ping by hostname succeeded with 4 replies out of 4.
+
+**Conclusion:** DNS translates human-readable domain names into IP addresses. When DNS is unavailable, users may be unable to reach services by name even though the destination is reachable by IP address.
 
 ### 2. DHCP service failure
 
 **Client:** `PC-FINANCE-1`
 
-| Failure | Recovery |
-|---|---|
-| ![DHCP failure](dhcp_failure.png) | ![DHCP recovery](docs/images/dhcp_recovery.jpg) |
+**Fault introduced:** The DHCP service on `SRV-DNS-DHCP` was switched OFF and the Finance PC was set to obtain its IPv4 configuration automatically.
 
-**Failure:** With DHCP disabled, Packet Tracer displayed “DHCP request failed”; the client had no IPv4 lease and the gateway/DNS fields showed `0.0.0.0`.
+**What happened:** The client displayed “DHCP request failed”. Since the DHCP server was unavailable, the PC could not obtain an IPv4 address, subnet configuration, default gateway, or DNS server through DHCP. The gateway and DNS fields showed `0.0.0.0`.
 
-**Recovery:** After DHCP was turned ON and the client requested a fresh lease, it received `192.168.20.101/24`, gateway `192.168.20.1`, and DNS `192.168.40.10`. The recovery screenshot is extracted from Figure 4 on page 12 of the project report.
+**Recovery:** The DHCP service was switched ON again and the client requested its configuration. It then received IPv4 address `192.168.20.101/24`, default gateway `192.168.20.1`, and DNS server `192.168.40.10`.
+
+**Conclusion:** DHCP automatically provides clients with their network configuration. If the DHCP service is unavailable, clients may not receive the settings required to communicate on the network.
 
 ### 3. Static routing failure
 
@@ -36,11 +40,13 @@ The simulated company network represents departments including Finance, Operatio
 |---|---|
 | ![Routing failure](routing_failure.png) | ![Routing recovery](routing_recovery.png) |
 
-**Procedure:** The HQ static route to `192.168.50.0/24` via next hop `10.0.0.2` was removed.
+**Fault introduced:** The HQ static route to `192.168.50.0/24` via next hop `10.0.0.2` was removed.
 
-**Observed failure:** The local HQ gateway `192.168.10.1` remained reachable, while the remote Sales host `192.168.50.100` returned “Destination host unreachable” and 100% packet loss.
+**What happened:** The local HQ gateway `192.168.10.1` remained reachable, but the remote Sales host `192.168.50.100` returned “Destination host unreachable” and 100% packet loss. This showed that local connectivity was working while the route to the remote network was missing.
 
-**Recovery:** The static route was re-added. The Sales PC then responded with 4/4 replies and 0% loss.
+**Recovery:** The static route was added again. The Sales PC then responded with 4 replies out of 4 and 0% packet loss.
+
+**Conclusion:** Static routes tell routers how to reach remote networks. Removing a required route prevents traffic from reaching destinations beyond that route.
 
 ### 4. HTTP service failure
 
@@ -50,18 +56,19 @@ The simulated company network represents departments including Finance, Operatio
 |---|---|
 | ![HTTP failure](http_failure.png) | ![HTTP recovery](http_recovery.png) |
 
-**Procedure:** HTTP was turned OFF on `SRV-WEB` while DNS remained ON. The client attempted to open `http://www.company.local`.
+**Fault introduced:** The HTTP service on `SRV-WEB` was switched OFF while DNS remained ON. The client attempted to open `http://www.company.local`.
 
-**Observed failure:** The browser displayed “Server Reset Connection”.
+**What happened:** The browser displayed “Server Reset Connection”. The hostname could still be used, but the web server was not providing the HTTP service.
 
-**Recovery:** HTTP was turned ON again and the company portal loaded successfully.
+**Recovery:** The HTTP service was switched ON again. The company portal then loaded successfully in the browser.
+
+**Conclusion:** A working DNS service and network connection do not guarantee that an application is available. The HTTP service itself must also be running.
 
 ## Repository structure
 
 - `Packet_Tracer_Files/` — main simulation and separate DHCP, routing, and HTTP experiment files.
-- `docs/images/` — DHCP recovery evidence extracted from the project report.
-- Root-level PNG files — failure and recovery screenshots for DHCP, routing, and HTTP.
-- `Documentation/` — project notes and test results.
+- Root-level PNG files — routing and HTTP failure/recovery screenshots.
+- `Documentation/` — project notes and testing results.
 
 ## How to run
 
