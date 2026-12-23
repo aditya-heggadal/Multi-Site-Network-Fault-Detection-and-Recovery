@@ -12,7 +12,11 @@ The simulated company network includes departments such as Operations, Finance, 
 
 The Finance client (PC-FINANCE-1) reports **“DHCP request failed”** and does not receive its expected IPv4 configuration.
 
-![DHCP failure](dhcp_failure.png)
+| Failure | Recovery |
+|---|---|
+| ![DHCP failure](dhcp_failure.png) | ![DHCP recovery](docs/images/dhcp_recovery.jpg) |
+
+The recovery capture is taken from Figure 4 on page 12 of the project report. After DHCP was re-enabled, PC-FINANCE-1 received `192.168.20.101/24`, gateway `192.168.20.1`, and DNS `192.168.40.10`.
 
 ### 2. Routing failure and recovery
 
@@ -33,7 +37,7 @@ The Administration client (PC-ADMIN-1) accesses the company portal at `http://ww
 ## Repository contents
 
 - `Packet_Tracer_Files/` — main Cisco Packet Tracer simulation and focused DHCP, routing, and HTTP experiments.
-- Root-level PNG files — selected screenshots showing fault and recovery evidence.
+- Root-level PNG files and `docs/images/` — selected screenshots showing fault and recovery evidence, including the DHCP recovery capture extracted from the project report.
 - `Project_Notes.md` — project architecture and troubleshooting notes.
 - `Testing_and_Results.md` — observed outcomes and verification notes.
 
