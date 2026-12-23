@@ -12,7 +12,7 @@ The simulated company network includes departments such as Operations, Finance, 
 
 The Finance client (PC-FINANCE-1) reports **“DHCP request failed”** and does not receive its expected IPv4 configuration.
 
-![DHCP failure](docs/images/dhcp_failure.png)
+![DHCP failure](dhcp_failure.png)
 
 ### 2. Routing failure and recovery
 
@@ -20,7 +20,7 @@ The Operations client (PC-OPS-1) receives **“Destination host unreachable”**
 
 | Failure | Recovery |
 |---|---|
-| ![Routing failure](docs/images/routing_failure.png) | ![Routing recovery](docs/images/routing_recovery.png) |
+| ![Routing failure](routing_failure.png) | ![Routing recovery](routing_recovery.png) |
 
 ### 3. HTTP service failure and recovery
 
@@ -28,13 +28,14 @@ The Administration client (PC-ADMIN-1) accesses the company portal at `http://ww
 
 | Failure | Recovery |
 |---|---|
-| ![HTTP failure](docs/images/http_failure.png) | ![HTTP recovery](docs/images/http_recovery.png) |
+| ![HTTP failure](http_failure.png) | ![HTTP recovery](http_recovery.png) |
 
 ## Repository contents
 
 - `Packet_Tracer_Files/` — main Cisco Packet Tracer simulation and focused DHCP, routing, and HTTP experiments.
-- `docs/images/` — selected screenshots showing fault and recovery evidence.
-- `Documentation/` — project notes and testing observations.
+- Root-level PNG files — selected screenshots showing fault and recovery evidence.
+- `Project_Notes.md` — project architecture and troubleshooting notes.
+- `Testing_and_Results.md` — observed outcomes and verification notes.
 
 ## How to run
 
@@ -52,11 +53,6 @@ The Administration client (PC-ADMIN-1) accesses the company portal at `http://ww
 - ICMP / ping diagnostics
 - HTTP service access
 - Enterprise network design
-
-## Documentation
-
-- [Testing and Results](Documentation/Testing_and_Results.md)
-- [Project Notes](Documentation/Project_Notes.md)
 
 ## Scope and evidence note
 
